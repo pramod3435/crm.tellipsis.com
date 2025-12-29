@@ -1,0 +1,6 @@
+logs/
+__pycache__/
+libs/__pycache__/
+resources/__pycache__/
+.env
+virtual_env/

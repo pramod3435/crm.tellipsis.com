@@ -1,0 +1,12 @@
+[Unit]
+Description=Handle Socket IO Request
+After=network.target
+
+[Service]
+WorkingDirectory=/usr/local/src/webapiserver
+ExecStart=/usr/local/src/webapiserver/virtual_env/bin/gunicorn --worker-class eventlet -w 3 -b 127.0.0.1:5011 handlesocketio:app
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

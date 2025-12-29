@@ -1,0 +1,13 @@
+[Unit]
+Descriptioni=WebAPI Server
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/usr/local/src/webapiserver
+ExecStart=/usr/local/src/webapiserver/virtual_env/bin/gunicorn --worker-class eventlet -w 5 -b 127.0.0.1:5000 wsgi:app
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Invoice</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; 
+        }
+        .container { width: 70%; margin: 0 auto; padding: 20px; 
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 40px;
+        }
+        .header { text-align: center; }
+        .invoice-details { margin-top: 20px; }
+        .items-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .items-table th, .items-table td { border: 1px solid #ddd; padding: 8px; text-align: left;font-size: 13px; }
+        .items-table th {
+  background-color: #0c367a;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+} 
+        .total { text-align: right; margin-top: 20px; }
+        .company-info p {
+  font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+.invoice-details{
+    font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+.user-info{
+    font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+.total{
+    font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+.total_in_word {
+    font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+.total_in_word strong {
+  text-transform: capitalize;
+}
+.note_text_box p {
+    font-size: 14px;
+  text-transform: capitalize;
+  font-weight: normal;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+     <div class="row">
+       <div class="col-12">
+            
+        
+        <div class="header">
+            <img src="https://portal.tellipsis.com/img/logo-4-edit-1.png" class="d-block img-fluid w-auto" alt="logo"/>
+        </div>
+        <div class="invoice-details pb-3 text-end">
+            <p class="mb-0"><strong style="font-size: 16px;">Invoice #: </strong>{{ invoice_id }}</p>
+            <p class="mb-0"><strong style="font-size: 16px;">Date: </strong>{{ created_at }}</p>
+        </div>
+    
+        <div class="user-info py-3">
+            <p class="mb-0"><strong style="font-size: 16px;">Bill To: </strong>{{username}}</p>
+            <p class="mb-0">{{ address }}</p>
+        </div>
+        <div class="table-responsive">
+        <table class="items-table">
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Item Name</th>
+                    <th>Description</th>
+                    <th>Qty</th>
+                    <th>Unit Price</th>
+                    <th>Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.description }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>{{ item.unitprice }}</td>
+                    <td>{{ item.amount }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+        <div class="total">
+            <p><strong style="font-size: 16px;">Sub Total: </strong>{{ sub_total }}</p>
+            <p><strong style="font-size: 16px;">Tax: </strong>{{ tax }}</p>
+            <p style="background: #cccccc4a;padding: 10px 5px;margin-left: auto;"><span><strong style="font-size: 16px;">Total: </strong>{{ total_amount }}</span></p>
+        </div>
+
+        <div class="total_in_word py-3 text-end">
+            <p class="m-0"><strong style="font-size: 16px;">Paid Amount: </strong> {{ paid_amount }}</p>
+            <p class="m-0"><strong style="font-size: 16px;">Remaining Amount: </strong>{{ total_amount - paid_amount }}</p>
+        </div>
+
+        <div class="total_in_word py-3 text-end">
+            <p class="m-0"><strong style="font-size: 16px;">total in word: </strong> {{ total_amount_in_words }}</p>
+        </div>
+
+<div class="note_text_box pt-5 pb-5">
+    <p>
+        <strong style="font-size: 16px;">Notes:</strong><br/>
+        <span class="d-block py-2">looking forword for your business.</span>
+        ac name: TELLIPSIS PRIVATE LIMITED bank name: icici bank IFSCI:ICIC0004183 SWIFT/BIC:ICICINBBCTS acount number: 418305500194
+bank branch name:Icici bank, bank address:SHOP NO,6,7,8 CIVITECH SAMPRITI SECTOR 77 NOIDA, U.P Bank City/Suburb:Noida bank
+state /province: UP bank post code: 201301 country: india UPI: eazypay.589059561@icici
+    </p>
+</div>
+       </div>
+     </div>
+    </div>
+
+     <!-- Option 1: Bootstrap Bundle with Popper -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
